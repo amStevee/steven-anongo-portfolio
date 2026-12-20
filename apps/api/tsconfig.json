@@ -3,10 +3,11 @@
     "target": "es2022",
     "module": "nodenext",
     "moduleResolution": "nodenext",
+    "types": ["./worker-configuration.d.ts", "node"],
     "strict": true,
     "skipLibCheck": true,
     "rootDir": "src",
     "outDir": "dist"
   },
-  "include": ["src"]
+  "include": ["src", "worker-configuration.d.ts"]
 }

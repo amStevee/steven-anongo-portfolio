@@ -1,3 +1,4 @@
+
 import express, { Application, NextFunction, Request, Response } from "express";
 import { pool } from "./db.js";
 
@@ -52,3 +53,5 @@ class CreateApp {
 }
 
 export const app = new CreateApp().get();
+
+
