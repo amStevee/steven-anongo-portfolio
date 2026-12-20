@@ -1,5 +1,5 @@
 import express, { Application, NextFunction, Request, Response } from "express";
-import { pool } from "./db";
+import { pool } from "./db.js";
 
 interface ApiError extends Error {
   status?: number;
