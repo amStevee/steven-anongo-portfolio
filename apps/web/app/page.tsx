@@ -1,10 +1,13 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 
-const defaultApiUrl = "http://localhost:4000";
+const defaultApiUrl =
+  "https://steven-anongo-portfolio-api.stevenanongo2.workers.dev";
 
 async function ApiStatus() {
   await connection();
+  if (!process.env.NEXT_PUBLIC_API_URL)
+    console.error("NEXT_PUBLIC_API_URL is: ", process.env.NEXT_PUBLIC_API_URL);
   const base = process.env.NEXT_PUBLIC_API_URL?.trim() || defaultApiUrl;
   let status = "API not reachable";
   try {
