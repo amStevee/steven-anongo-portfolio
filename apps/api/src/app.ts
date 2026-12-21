@@ -1,6 +1,7 @@
 
 import express, { Application, NextFunction, Request, Response } from "express";
 import { pool } from "./db.js";
+import cors, { type CorsOptions } from "cors";
 
 interface ApiError extends Error {
   status?: number;
@@ -9,10 +10,14 @@ interface ApiError extends Error {
 
 class CreateApp {
   app: Application;
+  readonly allowedOrigins: string[] = ['https://steven-anongo-portfolio-api.stevenanongo2.workers.dev']
 
   constructor() {
     this.app = express();
     this.app.use(express.json());
+
+    const corsOptions: CorsOptions = { origin: this.allowedOrigins };
+    this.app.use(cors(corsOptions));
 
     this.app.get("/", (_req: Request, res: Response): void => {
       res.json({ message: "Hello from the Steven Anongo portfolio API" });
