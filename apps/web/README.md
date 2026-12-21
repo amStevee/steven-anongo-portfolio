@@ -2,6 +2,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+The API health check uses the deployed Cloudflare Worker by default. To point the
+web app at a different API, set `NEXT_PUBLIC_API_URL` to its base URL (for example,
+in the Vercel project's environment variables) and redeploy.
+
 First, run the development server:
 
 ```bash

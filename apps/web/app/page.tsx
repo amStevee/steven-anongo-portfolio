@@ -1,13 +1,21 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
+
+const defaultApiUrl = "http://localhost:4000";
 
 async function ApiStatus() {
-  const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+  await connection();
+  const base = process.env.NEXT_PUBLIC_API_URL?.trim() || defaultApiUrl;
   let status = "API not reachable";
   try {
-    const res = await fetch(`${base}/health`, { cache: "no-store" });
+    const res = await fetch(`${base.replace(/\/+$/, "")}/health`, {
+      cache: "no-store",
+    });
     const data = await res.json();
     status = `API ${data.status}, database ${data.db}`;
-  } catch {}
+  } catch (error) {
+    console.error("Portfolio API health check failed:", error);
+  }
 
   return <p>Hello world. {status}</p>;
 }
