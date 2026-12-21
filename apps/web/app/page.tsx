@@ -1,4 +1,6 @@
-export default async function Home() {
+import { Suspense } from "react";
+
+async function ApiStatus() {
   const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
   let status = "API not reachable";
   try {
@@ -7,10 +9,16 @@ export default async function Home() {
     status = `API ${data.status}, database ${data.db}`;
   } catch {}
 
+  return <p>Hello world. {status}</p>;
+}
+
+export default function Home() {
   return (
     <main style={{ padding: "2rem", fontFamily: "system-ui" }}>
       <h1>Steven Anongo</h1>
-      <p>Hello world. {status}</p>
+      <Suspense fallback={<p>Hello world. Checking API...</p>}>
+        <ApiStatus />
+      </Suspense>
     </main>
   );
 }
